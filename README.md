@@ -4,26 +4,61 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
 ## Get started
 
-1. Install dependencies
+1. Install dependencies para el cliente Expo.
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Instala dependencias del backend.
+
+   ```bash
+   cd server
+   npm install
+   cd ..
+   ```
+
+3. Ejecuta el backend en otra terminal.
+
+   ```bash
+   npm run server
+   ```
+
+   El servidor queda escuchando por defecto en `http://localhost:3333`.
+
+4. Arranca la app Expo.
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+En la salida verás opciones para abrir la app en un emulador, simulador o Expo Go. El código fuente principal vive en la carpeta **app** y usa [file-based routing](https://docs.expo.dev/router/introduction).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Configurar la URL del backend
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- En modo desarrollo se aplica automáticamente `http://10.0.2.2:3333` en Android (emulador) y `http://localhost:3333` en iOS/web.
+- Si usas un dispositivo físico o un servidor remoto, exporta `EXPO_PUBLIC_API_URL` antes de iniciar Expo, por ejemplo:
+
+  ```bash
+  $env:EXPO_PUBLIC_API_URL = "http://192.168.0.10:3333"
+  npx expo start
+  ```
+
+  (En macOS/Linux utiliza `export EXPO_PUBLIC_API_URL=...`).
+
+- También puedes definir `expo.extra.apiUrl` en `app.json` para establecer un valor fijo.
+
+## Juego de preguntas anónimas
+
+Esta app propone un juego social para grupos que quieran conocerse mejor o simplemente reír un rato:
+
+- **Crear sesión**: una persona actúa como administradora, crea una sala y comparte el código que aparece en pantalla.
+- **Unirse con código**: el resto ingresa el código y escoge su nombre para sumarse.
+- **Rondas**: cuando el grupo esté listo, el admin inicia una ronda para que cada participante escriba una pregunta anónima dirigida a alguien específico.
+- **Presentación**: el admin lanza la ronda para mostrar las preguntas. A quien va dirigida puede responder o tomar la penitencia que acuerde el grupo.
+- **Resumen**: al terminar las preguntas, la app muestra qué decidió cada quien y el admin puede volver al lobby para preparar la siguiente ronda.
+
+Todo se conserva en memoria mientras la app siga abierta en el dispositivo. Idealmente, la persona administradora proyecta o comparte pantalla para que el grupo siga la dinámica.
 
 ## Get a fresh project
 
